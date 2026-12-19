@@ -3,7 +3,7 @@
 
  MoneyWise — Pocket Money & Savings Tracker (IAIB 2026)
 
-**Live Demo:** [https://github.io](https://github.io)
+**Live Demo:** https://raven174.github.io/moneywise-iaib-2026./
 
 ## Overview
 **MoneyWise** is a browser-based personal finance and savings tracker built for students. Pocket money can disappear quickly without clear visibility into daily expenses. MoneyWise helps students log pocket money received and expenses spent, visualize category-wise spending, and calculate exact daily savings targets to reach a personal goal on time—with zero sign-up or backend server required.

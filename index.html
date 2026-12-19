@@ -3,157 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MoneyWise — Pocket Money & Savings Tracker (IAIB 2026)</title>
-  <script src="https://jsdelivr.net"></script>
+  <title>MoneyWise — Pocket Money & Savings Tracker</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: #070B14;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.18), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.15), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.12), transparent 40%);
-      color: #F8FAFC; min-height: 100vh; line-height: 1.5;
-    }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(10, 15, 28, 0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding: 14px 0;
-    }
-    .nav-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, #34D399, #06B6D4);
-      color: #020617; font-weight: 900; font-size: 20px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
-    }
-    .title-row { display: flex; align-items: center; gap: 8px; }
-    h1 { font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #fff, #6EE7B7, #67E8F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #070B14; color: #F8FAFC; padding-bottom: 40px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .topbar { background: #0F172A; border-bottom: 1px solid #1E293B; padding: 14px 0; margin-bottom: 20px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #10B981, #06B6D4); color: #020617; font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    h1 { font-size: 20px; color: #34D399; }
     .sub { font-size: 12px; color: #94A3B8; }
-    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      cursor: pointer; border: none; font-family: inherit; font-weight: 600;
-      border-radius: 10px; padding: 8px 14px; font-size: 12px; transition: 0.2s;
-    }
-    .btn-cyan { background: #1E293B; color: #67E8F9; border: 1px solid #334155; }
-    .btn-cyan:hover { background: #334155; }
-    .btn-rose { background: rgba(244, 63, 94, 0.14); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.35); }
-    .btn-rose:hover { background: rgba(244, 63, 94, 0.28); }
-    .btn-primary {
-      width: 100%; padding: 12px; font-size: 14px; font-weight: 800; color: #020617;
-      background: linear-gradient(90deg, #34D399, #22D3EE);
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.28);
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-emerald { background: #10B981; color: #020617; font-weight: 700; }
-    .main-wrap { padding: 24px 0 48px; display: flex; flex-direction: column; gap: 22px; }
-    .card {
-      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 20px;
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.65);
-    }
-    .card-glow { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 0 25px rgba(16, 185, 129, 0.14); }
-    .card-amber { border-color: rgba(245, 158, 11, 0.4); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-12 { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; }
-    .grid-12-rev { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; }
-    @media (max-width: 900px) { .grid-2, .grid-4, .grid-12, .grid-12-rev { grid-template-columns: 1fr; } }
-    .alert-box { display: flex; align-items: flex-start; gap: 14px; }
-    .alert-icon {
-      width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center;
-      justify-content: center; font-size: 18px; flex-shrink: 0;
-      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .alert-icon.amber { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.35); }
-    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #34D399; }
-    .eyebrow.amber { color: #FBBF24; }
-    .alert-msg { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
-    .stat-top { display: flex; justify-content: space-between; align-items: center; }
-    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #94A3B8; }
-    .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .pill-green { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; }
-    .pill-red { background: rgba(244, 63, 94, 0.15); color: #FDA4AF; }
-    .pill-cyan { background: rgba(6, 182, 212, 0.15); color: #67E8F9; }
-    .pill-indigo { background: rgba(129, 140, 248, 0.2); color: #A5B4FC; }
-    .stat-val { font-size: 28px; font-weight: 800; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
-    .c-green { color: #34D399; } .c-red { color: #FB7185; } .c-cyan { color: #22D3EE; }
-    .bar-bg { width: 100%; height: 12px; background: #1E293B; border-radius: 999px; overflow: hidden; margin: 10px 0; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #34D399, #22D3EE); border-radius: 999px; transition: width 0.4s ease; }
-    .inner-box { background: rgba(2, 6, 23, 0.65); border: 1px solid #1E293B; border-radius: 14px; padding: 16px; }
-    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
-    @media (max-width: 600px) { .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; } }
-    .lbl { display: block; font-size: 12px; font-weight: 600; color: #CBD5E1; margin-bottom: 4px; }
-    input, select {
-      width: 100%; padding: 9px 12px; border-radius: 10px; background: #0F172A;
-      border: 1px solid #334155; color: #fff; font-size: 13px; outline: none;
-    }
-    input:focus, select:focus { border-color: #34D399; }
-    input[type="range"] { padding: 0; accent-color: #22D3EE; cursor: pointer; }
-    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
-    .sim-box {
-      background: linear-gradient(90deg, rgba(8, 51, 68, 0.6), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 14px; padding: 14px; margin-top: 14px;
-    }
-    .habit-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
-    .habit-cell { padding: 6px 2px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid; }
-    .habit-ok { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #6EE7B7; }
-    .habit-spend { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); color: #FCD34D; }
-    .coach-box { background: rgba(30, 27, 75, 0.55); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 12px; padding: 12px; margin-top: 12px; }
-    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
-    .chip { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; padding: 5px 10px; font-size: 11px; border-radius: 8px; }
-    .chip.green { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
-    .error-msg {
-      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #FDA4AF; font-size: 12px; font-weight: 600; padding: 8px 12px;
-      border-radius: 8px; margin-bottom: 10px; display: none;
-    }
-    .tx-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; margin-top: 14px; }
-    .tx-item {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(2, 6, 23, 0.75); border: 1px solid #1E293B; border-radius: 12px; padding: 12px;
-    }
-    .tx-left { display: flex; align-items: center; gap: 12px; }
-    .tx-arrow {
-      width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center;
-      justify-content: center; font-weight: 800; font-size: 15px;
-    }
-    .tx-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-    .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 7px; background: #1E293B; border: 1px solid #334155; color: #67E8F9; }
-    .btn-sm.del { color: #FDA4AF; }
-    .chart-wrap { position: relative; height: 210px; width: 100%; display: flex; align-items: center; justify-content: center; }
-    .foot { text-align: center; font-size: 12px; color: #64748B; padding: 20px 0; border-top: 1px solid rgba(148, 163, 184, 0.18); }
+    button { cursor: pointer; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 12px; }
+    .btn-cyan { background: #1E293B; color: #38BDF8; border: 1px solid #334155; }
+    .btn-rose { background: #4C0519; color: #FDA4AF; border: 1px solid #881337; }
+    .btn-main { width: 100%; padding: 12px; background: linear-gradient(90deg, #10B981, #06B6D4); color: #020617; font-weight: 800; font-size: 14px; margin-top: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: #0F172A; border: 1px solid #1E293B; border-radius: 14px; padding: 18px; }
+    .glow { border-color: #10B981; box-shadow: 0 0 15px rgba(16,185,129,0.15); }
+    .amber { border-color: #F59E0B; }
+    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #34D399; margin-bottom: 4px; }
+    .tag.a { color: #FBBF24; }
+    .big { font-size: 26px; font-weight: 800; margin: 6px 0; }
+    .g { color: #34D399; } .r { color: #FB7185; } .c { color: #38BDF8; }
+    .bar-bg { width: 100%; height: 12px; background: #1E293B; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #10B981, #06B6D4); transition: 0.3s; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+    label { display: block; font-size: 12px; color: #CBD5E1; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 9px; border-radius: 8px; background: #020617; border: 1px solid #334155; color: #fff; font-size: 13px; }
+    .err { background: #4C0519; color: #FDA4AF; padding: 8px; border-radius: 8px; font-size: 12px; margin-bottom: 8px; display: none; }
+    .tx { display: flex; justify-content: space-between; align-items: center; background: #020617; border: 1px solid #1E293B; padding: 12px; border-radius: 10px; margin-top: 8px; flex-wrap: wrap; gap: 8px; }
+    .chip { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; padding: 5px 9px; font-size: 11px; margin: 0 4px 8px 0; }
+    .sim { background: #082F49; border: 1px solid #0284C7; padding: 12px; border-radius: 10px; margin-top: 12px; }
+    .cat-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
   </style>
 </head>
 <body>
-  <div id="app"></div>
-  <script>
-    document.getElementById('app').innerHTML = `
-      <div class="topbar">
-        <div class="container nav-wrap">
-          <div class="brand">
-            <div class="logo">₹</div>
-            <div>
-              <div class="title-row"><h1>MoneyWise</h1><span class="badge">IAIB 2026</span></div>
-              <p class="sub">Smart Pocket Money &amp; Savings Tracker</p>
-            </div>
-          </div>
-          <div class="btn-group">
-            <button class="btn-cyan" onclick="loadSampleData()">Load Sample Data</button>
-            <button class="btn-rose" onclick="clearAllData()">Reset</button>
-          </div>
+  <div class="topbar"><div class="container nav">
+    <div class="brand"><div class="logo">₹</div><div><h1>MoneyWise</h1><div class="sub">Pocket Money & Savings Tracker • IAIB 2026</div></div></div>
+    <div><button class="btn-cyan" onclick="loadSample()">Load Sample</button> <button class="btn-rose" onclick="clearAll()">Reset</button></div>
+  </div></div>
+
+  <div class="container">
+    <div class="grid-2">
+      <div class="card glow"><div class="tag">Daily Savings Target Alert</div><div id="alert-goal" style="font-weight:700;font-size:15px">Save ₹55 a day to reach your goal in 20 days.</div></div>
+      <div class="card amber"><div class="tag a">Top Spending Insight Alert</div><div id="alert-cat" style="font-weight:700;font-size:15px">Food & Snacks are 45% of your spending.</div></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card"><div class="sub">Total Received</div><div id="tot-in" class="big g">₹0</div></div>
+      <div class="card"><div class="sub">Total Spent</div><div id="tot-out" class="big r">₹0</div></div>
+      <div class="card"><div class="sub">Current Balance</div><div id="tot-bal" class="big c">₹0</div></div>
+      <div class="card"><div class="sub">No-Spend Streak (7d)</div><div id="streak" class="big g">0 / 7 Days</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between"><strong>Savings Goal: <span id="g-name">Headphones</span></strong><span id="g-pct" class="g">0%</span></div>
+        <div class="sub" style="margin-top:4px">Saved <strong id="g-saved" class="g">₹0</strong> of <strong id="g-targ">₹2,000</strong> • Due: <span id="g-date">-</span></div>
+        <div class="bar-bg"><div id="g-bar" class="bar-fill" style="width:0%"></div></div>
+        <form id="goal-form" class="row-3">
+          <div><label>Goal Name</label><input id="in-gname" required /></div>
+          <div><label>Target (₹)</label><input id="in-gamt" type="number" min="1" required /></div>
+          <div><label>Target Date</label><input id="in-gdate" type="date" required /></div>
+          <div style="display:flex;align-items:end"><button type="submit" class="btn-main" style="margin:0">Update Goal</button></div>
+        </form>
+        <div class="sim">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>⚡ What-If Impulse Buy Simulator</span><span id="sim-val" class="c">₹300</span></div>
+          <input type="range" id="sim-range" min="50" max="2000" step="50" value="300" style="margin:6px 0" oninput="render()" />
+          <div id="sim-msg" style="font-size:12px">Spending ₹300 delays your goal by 4 days.</div>
         </div>
       </div>
 
-      <div class="container main-wrap">
-        <div class="grid-2">
-          <div class="card card-glow alert-box">
-            <div class="alert-icon">🎯</div>
-            <div>
-              <div class="eyebrow">Daily Savings Target Alert</div>
+      <div class="card">
+        <strong>Spending by Category</strong>
+        <div id="chart-area" style="margin-top:12px"></div>
+        <div style="margin-top:16px;padding:12px;background:#1E1B4B;border-radius:10px;font-size:12px">
+          <strong style="color:#A5B4FC">🤖 AI Money Coach:</strong> <span id="coach">Add entries to see tips.</span>
+        </div>
+      </div>
+    </div>
+      <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong id="f-title">Add Transaction</strong><button id="cancel-btn" onclick="cancelEdit()" style="display:none;background:#78350F;color:#FDE68A">Cancel</button></div>
+        <div>
+          <button type="button" class="chip" onclick="fill('in','Pocket Money',500,'Pocket money')">+₹500 Pocket Money</button>
+          <button type="button" class="chip" onclick="fill('out','Food & Snacks',50,'Snacks')">-₹50 Snacks</button>
+          <button type="button" class="chip" onclick="fill('out','Travel',40,'Bus fare')">-₹40 Travel</button>
+        </div>
+        <form id="tx-form" novalidate>
+          <input type="hidden" id="edit-id" />
+          <div class="row">
+            <div><label>Type</label><select id="t-type"><option value="out">Money Out (Spent)</option><option value="in">Money In (Received)</option></select></div>
+            <div><label>Date</label><input type="date" id="t-date" /></div>
+          </div>
+          <div class="row">
+            <div><label>Category</label><select id="t-cat"><option>Food & Snacks</option><option>Pocket Money</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Other</option></select></div>
+            <div><label>Amount (₹)</label><input type="number" id="t-amt" step="any" placeholder="e.g. 150" /></div>
+          </div>
+          <div style="margin-bottom:10px"><label>Note (Optional)</label><input id="t-note" placeholder="e.g. Canteen snacks" /></div>
+          <div id="err" class="err"></div>
+          <button type="submit" id="sub-btn" class="btn-main">+ Add Entry</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>Saved History (Newest First)</strong><span id="cnt" class="sub">0 items</span></div>
+        <div class="row">
+          <input id="f-search" placeholder="Search notes..." oninput="render()" />
+          <select id="f-cat" onchange="render()"><option value="ALL">All Categories</option><option>Pocket Money</option><option>Food & Snacks</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Other</option></select>
+        </div>
+        <div class="row">
+          <input type="date" id="f-from" onchange="render()" />
+          <input type="date" id="f-to" onchange="render()" />
+        </div>
+        <div style="margin-bottom:8px">
+          <button type="button" class="btn-cyan" onclick="thisWeek()">This Week (7 Days)</button>
+          <button type="button" class="btn-cyan" onclick="clearFilters()">Clear Filters</button>
+        </div>
+        <div id="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const K_TX = 'mw_tx_26', K_GL = 'mw_gl_26';
+    let txs = [], goal = { name: 'Headphones', amt: 2000, date: '' };
+    const dStr = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    const sample = () => [
+      { id: '1', date: dStr(0), type: 'out', cat: 'Food & Snacks', amt: 90, note: 'Samosa & coffee' },
+      { id: '2', date: dStr(-1), type: 'out', cat: 'Travel', amt: 60, note: 'Auto fare' },
+      { id: '3', date: dStr(-2), type: 'out', cat: 'Books', amt: 180, note: 'Study guide' },
+      { id: '4', date: dStr(-5), type: 'in', cat: 'Pocket Money', amt: 1500, note: 'Monthly allowance' }
+    ];
+    function init() {
+      document.getElementById('t-date').value = dStr(0);
+      txs = JSON.parse(localStorage.getItem(K_TX)) || sample();
+      goal = JSON.parse(localStorage.getItem(K_GL)) || { name: 'Headphones', amt: 2000, date: dStr(20) };
+      save();
+      document.getElementById('in-gname').value = goal.name;
+      document.getElementById('in-gamt').value = goal.amt;
+      document.getElementById('in-gdate').value = goal.date;
+      render();
+    }
+    const save = () => { localStorage.setItem(K_TX, JSON.stringify(txs)); localStorage.setItem(K_GL, JSON.stringify(goal)); };
+    function loadSample() { txs = sample(); goal = { name: 'Headphones', amt: 2000, date: dStr(20) }; save(); init(); }
+    function clearAll() { txs = []; save(); render(); }
+    function fill(t, c, a, n) { document.getElementById('t-type').value = t; document.getElementById('t-cat').value = c; document.getElementById('t-amt').value = a; document.getElementById('t-note').value = n; }
+    document.getElementById('tx-form').onsubmit = e => {
+      e.preventDefault();
+      const err = document.getElementById('err'); err.style.display = 'none';
+      const id = document.getElementById('edit-id').value, type = document.getElementById('t-type').value, date = document.getElementById('t-date').value, cat = document.getElementById('t-cat').value, amt = parseFloat(document.getElementById('t-amt').value), note = document.getElementById('t-note').value.trim();
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { err.textContent = 'Enter a valid date.'; err.style.display = 'block'; return; }
+      if (isNaN(amt) || amt <= 0) { err.textContent = 'Amount must be greater than ₹0.'; err.style.display = 'block'; return; }
+      if (id) { const i = txs.findIndex(x => x.id === id); if (i > -1) txs[i] = { id, date, type, cat, amt, note }; cancelEdit(); }
+      else { txs.unshift({ id: String(Date.now()), date, type, cat, amt, note }); document.getElementById('t-amt').value = ''; document.getElementById('t-note').value = ''; }
+      save(); render();
+    };
+    function editTx(id) {
+      const x = txs.find(t => t.id === id); if (!x) return;
+      document.getElementById('edit-id').value = x.id; document.getElementById('t-type').value = x.type; document.getElementById('t-date').value = x.date; document.getElementById('t-cat').value = x.cat; document.getElementById('t-amt').value = x.amt; document.getElementById('t-note').value = x.note;
+      document.getElementById('f-title').textContent = 'Edit Transaction'; document.getElementById('sub-btn').textContent = 'Save Changes'; document.getElementById('cancel-btn').style.display = 'inline';
+    }
+    function cancelEdit() { document.getElementById('edit-id').value = ''; document.getElementById('t-amt').value = ''; document.getElementById('t-note').value = ''; document.getElementById('f-title').textContent = 'Add Transaction'; document.getElementById('sub-btn').textContent = '+ Add Entry'; document.getElementById('cancel-btn').style.display = 'none'; }
+    function delTx(id) { txs = txs.filter(t => t.id !== id); save(); render(); }
+    document.getElementById('goal-form').onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById('in-gname').value.trim(), amt = parseFloat(document.getElementById('in-gamt').value), date = document.getElementById('in-gdate').value;
+      if (name && amt > 0 && date) { goal = { name, amt, date }; save(); render(); }
+    };
+    function thisWeek() { document.getElementById('f-from').value = dStr(-6); document.getElementById('f-to').value = dStr(0); render(); }
+    function clearFilters() { document.getElementById('f-search').value = ''; document.getElementById('f-cat').value = 'ALL'; document.getElementById('f-from').value = ''; document.getElementById('f-to').value = ''; render(); }
+    function render() {
+      let tIn = 0, tOut = 0, cats = {};
+      txs.forEach(x => { if (x.type === 'in') tIn += x.amt; else { tOut += x.amt; cats[x.cat] = (cats[x.cat] || 0) + x.amt; } });
+      const bal = tIn - tOut;
+      document.getElementById('tot-in').textContent = inr(tIn); document.getElementById('tot-out').textContent = inr(tOut); document.getElementById('tot-bal').textContent = inr(bal);
+      let ns = 0; for (let i = 0; i < 7; i++) if (!txs.some(x => x.date === dStr(-i) && x.type === 'out')) ns++;
+      document.getElementById('streak').textContent = `${ns} / 7 Days`;
+
+      const saved = Math.max(0, bal), need = Math.max(0, goal.amt - saved), pct = Math.min(100, Math.round((saved / goal.amt) * 100));
+      document.getElementById('g-name').textContent = goal.name; document.getElementById('g-saved').textContent = inr(saved); document.getElementById('g-targ').textContent = inr(goal.amt); document.getElementById('g-date').textContent = goal.date; document.getElementById('g-pct').textContent = pct + '%'; document.getElementById('g-bar').style.width = pct + '%';
+
+      const [y,m,d] = goal.date.split('-').map(Number), [ty,tm,td] = dStr(0).split('-').map(Number);
+      const days = Math.ceil((new Date(y,m-1,d) - new Date(ty,tm-1,td)) / 86400000);
+      let rate = 0;
+      if (need <= 0) document.getElementById('alert-goal').textContent = `Goal reached! You saved ${inr(saved)} for ${goal.name}.`;
+      else if (days <= 0) document.getElementById('alert-goal').textContent = `Deadline passed! Still need ${inr(need)} for ${goal.name}.`;
+      else { rate = Math.ceil(need / days); document.getElementById('alert-goal').textContent = `Save ${inr(rate)} a day to reach your goal in ${days} days.`; }
+
+      const sim = Number(document.getElementById('sim-range').value);
+      document.getElementById('sim-val').textContent = inr(sim);
+      document.getElementById('sim-msg').textContent = rate > 0 ? `Spending ${inr(sim)} delays your ${goal.name} goal by ${Math.max(1, Math.ceil(sim / rate))} days.` : `Spending ${inr(sim)} reduces your savings cushion.`;
+
+      const sortedCats = Object.entries(cats).sort((a,b) => b[1] - a[1]);
+      document.getElementById('alert-cat').textContent = sortedCats.length ? `${sortedCats[0][0]} are ${Math.round((sortedCats[0][1]/tOut)*100)}% of your spending.` : `No expenses recorded yet.`;
+      document.getElementById('coach').textContent = sortedCats.length ? Trimming ${sortedCats[0][0]} by 20% saves ${inr(sortedCats[0][1]*0.2)} toward your ${goal.name}! : Log your pocket money and daily snacks to get savings tips.;
+const ca = document.getElementById('chart-area'); ca.innerHTML = '';
+if (!sortedCats.length) ca.innerHTML = 'No expenses yet.';
+sortedCats.forEach(([k, v]) => {
+const p = Math.round((v / tOut) * 100);
+ca.innerHTML += <div class="cat-bar"><span style="width:110px">${k}</span><div class="bar-bg" style="margin:0;flex:1"><div class="bar-fill" style="width:${p}%"></div></div><span>${inr(v)} (${p}%)</span></div>;
+});
+const q = document.getElementById('f-search').value.toLowerCase(), fc = document.getElementById('f-cat').value, ff = document.getElementById('f-from').value, ft = document.getElementById('f-to').value;
+const filt = txs.filter(x => (fc === 'ALL' || x.cat === fc) && (!ff || x.date >= ff) && (!ft || x.date <= ft) && (!q || ${x.cat} ${x.note} ${x.date}.toLowerCase().includes(q))).sort((a,b) => b.date.localeCompare(a.date));
+document.getElementById('cnt').textContent = ${filt.length} items;
+const list = document.getElementById('list'); list.innerHTML = '';
+filt.forEach(x => {
+list.innerHTML += <div class="tx"><div><strong>${x.cat}</strong> <span class="sub">${x.date}</span><div class="sub">${x.note || ''}</div></div><div style="display:flex;align-items:center;gap:8px"><strong class="${x.type==='in'?'g':'r'}">${x.type==='in'?'+':'-'}${inr(x.amt)}</strong><button class="btn-sm btn-cyan" onclick="editTx('${x.id}')">Edit</button><button class="btn-sm btn-rose" onclick="delTx('${x.id}')">Del</button></div></div>;
+});
+}
+init();
+
+      

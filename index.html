@@ -6,37 +6,21 @@
   <title>MoneyWise — Pocket Money & Savings Tracker (IAIB 2026)</title>
   <script src="https://jsdelivr.net"></script>
   <style>
-    :root {
-      --bg: #070B14;
-      --card: rgba(15, 23, 42, 0.85);
-      --border: rgba(148, 163, 184, 0.18);
-      --emerald: #10B981;
-      --cyan: #06B6D4;
-      --rose: #F43F5E;
-      --amber: #F59E0B;
-      --indigo: #818CF8;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
+      background-color: #070B14;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.16), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.15), transparent 35%),
         radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.12), transparent 40%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
+      color: #F8FAFC; min-height: 100vh; line-height: 1.5;
     }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
-    header {
+    .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(10, 15, 28, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
+      background: rgba(10, 15, 28, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding: 14px 0;
     }
     .nav-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -45,12 +29,12 @@
       background: linear-gradient(135deg, #34D399, #06B6D4);
       color: #020617; font-weight: 900; font-size: 20px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
     }
     .title-row { display: flex; align-items: center; gap: 8px; }
     h1 { font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #fff, #6EE7B7, #67E8F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .sub { font-size: 12px; color: var(--muted); }
+    .sub { font-size: 12px; color: #94A3B8; }
     .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
     button {
       cursor: pointer; border: none; font-family: inherit; font-weight: 600;
@@ -58,30 +42,28 @@
     }
     .btn-cyan { background: #1E293B; color: #67E8F9; border: 1px solid #334155; }
     .btn-cyan:hover { background: #334155; }
-    .btn-rose { background: rgba(244, 63, 94, 0.12); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.3); }
-    .btn-rose:hover { background: rgba(244, 63, 94, 0.25); }
+    .btn-rose { background: rgba(244, 63, 94, 0.14); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-rose:hover { background: rgba(244, 63, 94, 0.28); }
     .btn-primary {
       width: 100%; padding: 12px; font-size: 14px; font-weight: 800; color: #020617;
       background: linear-gradient(90deg, #34D399, #22D3EE);
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.28);
     }
     .btn-primary:hover { filter: brightness(1.08); }
     .btn-emerald { background: #10B981; color: #020617; font-weight: 700; }
-    main { padding: 24px 0 48px; display: flex; flex-direction: column; gap: 22px; }
+    .main-wrap { padding: 24px 0 48px; display: flex; flex-direction: column; gap: 22px; }
     .card {
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6);
+      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 20px;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.65);
     }
-    .card-glow { border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 0 25px rgba(16, 185, 129, 0.12); }
-    .card-amber { border-color: rgba(245, 158, 11, 0.35); }
+    .card-glow { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 0 25px rgba(16, 185, 129, 0.14); }
+    .card-amber { border-color: rgba(245, 158, 11, 0.4); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .grid-12 { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; }
     .grid-12-rev { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; }
-    @media (max-width: 900px) {
-      .grid-2, .grid-4, .grid-12, .grid-12-rev { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .grid-2, .grid-4, .grid-12, .grid-12-rev { grid-template-columns: 1fr; } }
     .alert-box { display: flex; align-items: flex-start; gap: 14px; }
     .alert-icon {
       width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center;
@@ -93,7 +75,7 @@
     .eyebrow.amber { color: #FBBF24; }
     .alert-msg { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
     .stat-top { display: flex; justify-content: space-between; align-items: center; }
-    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #94A3B8; }
     .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .pill-green { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; }
     .pill-red { background: rgba(244, 63, 94, 0.15); color: #FDA4AF; }
@@ -103,11 +85,11 @@
     .c-green { color: #34D399; } .c-red { color: #FB7185; } .c-cyan { color: #22D3EE; }
     .bar-bg { width: 100%; height: 12px; background: #1E293B; border-radius: 999px; overflow: hidden; margin: 10px 0; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #34D399, #22D3EE); border-radius: 999px; transition: width 0.4s ease; }
-    .inner-box { background: rgba(2, 6, 23, 0.6); border: 1px solid #1E293B; border-radius: 14px; padding: 16px; }
+    .inner-box { background: rgba(2, 6, 23, 0.65); border: 1px solid #1E293B; border-radius: 14px; padding: 16px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
     @media (max-width: 600px) { .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 12px; font-weight: 600; color: #CBD5E1; margin-bottom: 4px; }
+    .lbl { display: block; font-size: 12px; font-weight: 600; color: #CBD5E1; margin-bottom: 4px; }
     input, select {
       width: 100%; padding: 9px 12px; border-radius: 10px; background: #0F172A;
       border: 1px solid #334155; color: #fff; font-size: 13px; outline: none;
@@ -116,26 +98,26 @@
     input[type="range"] { padding: 0; accent-color: #22D3EE; cursor: pointer; }
     input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
     .sim-box {
-      background: linear-gradient(90deg, rgba(8, 51, 68, 0.55), rgba(15, 23, 42, 0.85));
+      background: linear-gradient(90deg, rgba(8, 51, 68, 0.6), rgba(15, 23, 42, 0.9));
       border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 14px; padding: 14px; margin-top: 14px;
     }
     .habit-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
     .habit-cell { padding: 6px 2px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid; }
     .habit-ok { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #6EE7B7; }
     .habit-spend { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); color: #FCD34D; }
-    .coach-box { background: rgba(30, 27, 75, 0.5); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 12px; padding: 12px; margin-top: 12px; }
+    .coach-box { background: rgba(30, 27, 75, 0.55); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 12px; padding: 12px; margin-top: 12px; }
     .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
     .chip { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; padding: 5px 10px; font-size: 11px; border-radius: 8px; }
     .chip.green { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
     .error-msg {
-      background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.4);
       color: #FDA4AF; font-size: 12px; font-weight: 600; padding: 8px 12px;
       border-radius: 8px; margin-bottom: 10px; display: none;
     }
     .tx-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; margin-top: 14px; }
     .tx-item {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(2, 6, 23, 0.7); border: 1px solid #1E293B; border-radius: 12px; padding: 12px;
+      background: rgba(2, 6, 23, 0.75); border: 1px solid #1E293B; border-radius: 12px; padding: 12px;
     }
     .tx-left { display: flex; align-items: center; gap: 12px; }
     .tx-arrow {
@@ -146,27 +128,375 @@
     .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 7px; background: #1E293B; border: 1px solid #334155; color: #67E8F9; }
     .btn-sm.del { color: #FDA4AF; }
     .chart-wrap { position: relative; height: 210px; width: 100%; display: flex; align-items: center; justify-content: center; }
-    footer { text-align: center; font-size: 12px; color: #64748B; padding: 20px 0; border-top: 1px solid var(--border); }
+    .foot { text-align: center; font-size: 12px; color: #64748B; padding: 20px 0; border-top: 1px solid rgba(148, 163, 184, 0.18); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav-wrap">
-      <div class="brand">
-        <div class="logo">₹</div>
-        <div>
-          <div class="title-row">
-            <h1>MoneyWise</h1>
-            <span class="badge">IAIB 2026</span>
+  <div id="app"></div>
+  <script>
+    document.getElementById('app').innerHTML = `
+      <div class="topbar">
+        <div class="container nav-wrap">
+          <div class="brand">
+            <div class="logo">₹</div>
+            <div>
+              <div class="title-row"><h1>MoneyWise</h1><span class="badge">IAIB 2026</span></div>
+              <p class="sub">Smart Pocket Money &amp; Savings Tracker</p>
+            </div>
           </div>
-          <p class="sub">Smart Pocket Money &amp; Savings Tracker</p>
+          <div class="btn-group">
+            <button class="btn-cyan" onclick="loadSampleData()">Load Sample Data</button>
+            <button class="btn-rose" onclick="clearAllData()">Reset</button>
+          </div>
         </div>
       </div>
-      <div class="btn-group">
-        <button class="btn-cyan" onclick="loadSampleData()">Load Sample Data</button>
-        <button class="btn-rose" onclick="clearAllData()">Reset</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
+      <div class="container main-wrap">
+        <div class="grid-2">
+          <div class="card card-glow alert-box">
+            <div class="alert-icon">🎯</div>
+            <div>
+              <div class="eyebrow">Daily Savings Target Alert</div>
+Use code with caution.
+Save ₹55 a day to reach your goal in 20 days.
+Automatically recalculated from your balance & target date.
+📊
+
+Top Spending Insight Alert
+Food & Snacks are 45% of your spending.
+Updates live as you log, edit, or delete transactions.
+Total ReceivedMoney In
+₹0
+Pocket money & rewards
+Total SpentMoney Out
+₹0
+All recorded expenses
+Current BalanceNet Saved
+₹0
+Available toward your goal
+Money IQ ScoreStrong
+82 / 100
+
+
+Savings Goal & Impulse SimulatorSet your target amount and deadline to track daily savings
+In Progress
+
+
+
+Target GoalHeadphones
+₹0 / ₹2,000
+
+
+0% fundedDeadline: —
+
+
+Goal Name
+Target Amount (₹)
+Target DateSave
+⚡ What-If Impulse Purchase Simulator
+₹300
+
+Spending ₹300 on an impulse buy delays your goal by 4 days.
+Spending by CategoryBreakdown of your recorded expenses
+
+
+No expenses recorded yet.Add a "Money Out" entry to see the chart!
+
+
+
+🔥 Last 7 Days Habit Strip0 No-Spend Days
+
+
+
+🤖 AI Money Coach Tip
+Log your daily snacks and travel expenses to unlock personalized savings insights!
+Add Transaction
+Cancel Edit
+
+Quick Fill Presets
+
++₹500 Pocket Money
+-₹40 Snacks
+-₹30 Travel
+-₹150 Books
+
+
+
+
+Type *Money Out (Expense)Money In (Received)
+Date *
+
+
+Category *Food & SnacksPocket MoneyTravelBooksEntertainmentOther
+Amount (₹) *
+
+Note (Optional)
++ Add Transaction
+
+Saved HistoryNewest entries first • Saved automatically in your browser
+0 records
+
+
+
+
+All CategoriesPocket MoneyFood & SnacksTravelBooksEntertainmentOther
+All Types (In & Out)Money In OnlyMoney Out Only
+
+
+Date Range:
+
+to
+
+This Week (7 Days)
+Clear Filters
+
+
+
+
+MoneyWise — Built for Ignite AI Buildathon (IAIB) 2026 • Data stored locally in your browser (No login required) • Educational financial literacy tool.
+
+`;
+const STORAGE_TX_KEY = 'moneywise_iaib_2026_transactions';
+const STORAGE_GOAL_KEY = 'moneywise_iaib_2026_goal';
+let transactions = [];
+let goal = { name: 'Headphones', targetAmount: 2000, targetDate: '' };
+let categoryChart = null;
+function getLocalDateStr(offsetDays = 0) {
+const d = new Date();
+d.setDate(d.getDate() + offsetDays);
+return ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')};
+}
+function parseLocalDate(dateStr) { const [y, m, d] = dateStr.split('-').map(Number); return new Date(y, m - 1, d); }
+function isValidDateString(dateStr) {
+if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+const [y, m, d] = dateStr.split('-').map(Number);
+if (y < 2000 || y > 2100) return false;
+const dt = new Date(y, m - 1, d);
+return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+function formatINR(num) { return '₹' + Math.round(num).toLocaleString('en-IN'); }
+function getDefaultSampleData() {
+return [
+{ id: 'tx-1', date: getLocalDateStr(0), type: 'out', category: 'Food & Snacks', amount: 90, note: 'Canteen samosa & cold coffee' },
+{ id: 'tx-2', date: getLocalDateStr(-1), type: 'out', category: 'Travel', amount: 60, note: 'Auto rickshaw to tuition' },
+{ id: 'tx-3', date: getLocalDateStr(-2), type: 'out', category: 'Books', amount: 180, note: 'Physics sample paper book' },
+{ id: 'tx-4', date: getLocalDateStr(-4), type: 'out', category: 'Food & Snacks', amount: 120, note: 'Evening momos with friends' },
+{ id: 'tx-5', date: getLocalDateStr(-6), type: 'in', category: 'Pocket Money', amount: 1500, note: 'Monthly pocket money from parents' }
+];
+}
+function initApp() {
+document.getElementById('tx-date').value = getLocalDateStr(0);
+const savedTx = localStorage.getItem(STORAGE_TX_KEY);
+const savedGoal = localStorage.getItem(STORAGE_GOAL_KEY);
+transactions = savedTx ? JSON.parse(savedTx) : getDefaultSampleData();
+goal = savedGoal ? JSON.parse(savedGoal) : { name: 'Headphones', targetAmount: 2000, targetDate: getLocalDateStr(20) };
+saveData();
+document.getElementById('goal-name-input').value = goal.name;
+document.getElementById('goal-amount-input').value = goal.targetAmount;
+document.getElementById('goal-date-input').value = goal.targetDate;
+renderAll();
+}
+function saveData() {
+localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(transactions));
+localStorage.setItem(STORAGE_GOAL_KEY, JSON.stringify(goal));
+}
+function loadSampleData() {
+transactions = getDefaultSampleData();
+goal = { name: 'Headphones', targetAmount: 2000, targetDate: getLocalDateStr(20) };
+document.getElementById('goal-name-input').value = goal.name;
+document.getElementById('goal-amount-input').value = goal.targetAmount;
+document.getElementById('goal-date-input').value = goal.targetDate;
+saveData(); cancelEdit(); resetFilters();
+}
+function clearAllData() { transactions = []; saveData(); cancelEdit(); renderAll(); }
+function quickFill(type, category, amount, note) {
+document.getElementById('tx-type').value = type;
+document.getElementById('tx-category').value = category;
+document.getElementById('tx-amount').value = amount;
+document.getElementById('tx-note').value = note;
+document.getElementById('tx-date').value = getLocalDateStr(0);
+document.getElementById('tx-error').style.display = 'none';
+}
+document.getElementById('tx-form').addEventListener('submit', function(e) {
+e.preventDefault();
+const errorBox = document.getElementById('tx-error');
+errorBox.style.display = 'none';
+const editId = document.getElementById('edit-id').value;
+const type = document.getElementById('tx-type').value;
+const date = document.getElementById('tx-date').value.trim();
+const category = document.getElementById('tx-category').value;
+const amountRaw = document.getElementById('tx-amount').value.trim();
+const amount = parseFloat(amountRaw);
+const note = document.getElementById('tx-note').value.trim();
+if (!date || !isValidDateString(date)) { errorBox.textContent = 'Please enter a valid transaction date.'; errorBox.style.display = 'block'; return; }
+if (!amountRaw || isNaN(amount) || amount <= 0) { errorBox.textContent = 'Amount must be greater than ₹0 (blank or negative numbers are not allowed).'; errorBox.style.display = 'block'; return; }
+if (editId) {
+const idx = transactions.findIndex(t => t.id === editId);
+if (idx !== -1) transactions[idx] = { id: editId, date, type, category, amount, note };
+cancelEdit();
+} else {
+transactions.unshift({ id: 'tx-' + Date.now(), date, type, category, amount, note });
+document.getElementById('tx-amount').value = '';
+document.getElementById('tx-note').value = '';
+}
+saveData(); renderAll();
+});
+function startEdit(id) {
+const tx = transactions.find(t => t.id === id);
+if (!tx) return;
+document.getElementById('edit-id').value = tx.id;
+document.getElementById('tx-type').value = tx.type;
+document.getElementById('tx-date').value = tx.date;
+document.getElementById('tx-category').value = tx.category;
+document.getElementById('tx-amount').value = tx.amount;
+document.getElementById('tx-note').value = tx.note || '';
+document.getElementById('form-title').textContent = 'Edit Transaction';
+document.getElementById('submit-btn').textContent = 'Update Transaction';
+document.getElementById('cancel-edit-btn').style.display = 'inline';
+document.getElementById('tx-error').style.display = 'none';
+document.getElementById('tx-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function cancelEdit() {
+document.getElementById('edit-id').value = '';
+document.getElementById('tx-amount').value = '';
+document.getElementById('tx-note').value = '';
+document.getElementById('tx-date').value = getLocalDateStr(0);
+document.getElementById('form-title').textContent = 'Add Transaction';
+document.getElementById('submit-btn').textContent = '+ Add Transaction';
+document.getElementById('cancel-edit-btn').style.display = 'none';
+document.getElementById('tx-error').style.display = 'none';
+}
+function deleteTx(id) {
+transactions = transactions.filter(t => t.id !== id);
+if (document.getElementById('edit-id').value === id) cancelEdit();
+saveData(); renderAll();
+}
+document.getElementById('goal-form').addEventListener('submit', function(e) {
+e.preventDefault();
+const err = document.getElementById('goal-error');
+err.style.display = 'none';
+const name = document.getElementById('goal-name-input').value.trim();
+const targetAmount = parseFloat(document.getElementById('goal-amount-input').value);
+const targetDate = document.getElementById('goal-date-input').value;
+if (!name || isNaN(targetAmount) || targetAmount <= 0 || !isValidDateString(targetDate)) { err.textContent = 'Enter a valid goal name, positive target amount, and valid target date.'; err.style.display = 'block'; return; }
+goal = { name, targetAmount, targetDate };
+saveData(); renderAll();
+});
+document.getElementById('impulse-slider').addEventListener('input', renderAll);
+function applyThisWeekFilter() { document.getElementById('filter-from').value = getLocalDateStr(-6); document.getElementById('filter-to').value = getLocalDateStr(0); renderAll(); }
+function resetFilters() { document.getElementById('filter-search').value = ''; document.getElementById('filter-category').value = 'ALL'; document.getElementById('filter-type').value = 'ALL'; document.getElementById('filter-from').value = ''; document.getElementById('filter-to').value = ''; renderAll(); }
+function renderAll() {
+let totalIn = 0, totalOut = 0;
+const categoryTotals = {};
+transactions.forEach(tx => { if (tx.type === 'in') totalIn += tx.amount; else { totalOut += tx.amount; categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount; } });
+const balance = totalIn - totalOut;
+document.getElementById('total-received').textContent = formatINR(totalIn);
+document.getElementById('total-spent').textContent = formatINR(totalOut);
+document.getElementById('current-balance').textContent = formatINR(balance);
+const effectiveSaved = Math.max(0, balance);
+const needed = Math.max(0, goal.targetAmount - effectiveSaved);
+const pct = goal.targetAmount > 0 ? Math.min(100, Math.round((effectiveSaved / goal.targetAmount) * 100)) : 0;
+document.getElementById('display-goal-name').textContent = goal.name;
+document.getElementById('display-goal-saved').textContent = formatINR(effectiveSaved);
+document.getElementById('display-goal-target').textContent = formatINR(goal.targetAmount);
+document.getElementById('goal-progress-bar').style.width = pct + '%';
+document.getElementById('goal-percent-text').textContent = ${pct}% funded (${formatINR(needed)} left);
+document.getElementById('goal-deadline-text').textContent = Target Date: ${goal.targetDate};
+const today = parseLocalDate(getLocalDateStr(0));
+const targetDt = parseLocalDate(goal.targetDate);
+const diffDays = Math.ceil((targetDt - today) / (1000 * 60 * 60 * 24));
+const goalAlertText = document.getElementById('goal-alert-text');
+const goalStatusPill = document.getElementById('goal-status-pill');
+let dailyRate = 0;
+if (needed <= 0) { goalAlertText.textContent = Goal reached! You have saved ${formatINR(effectiveSaved)} for your ${goal.name}.; goalStatusPill.textContent = '🎉 Goal Reached!'; }
+else if (diffDays <= 0) { goalAlertText.textContent = Target date reached! You still need ${formatINR(needed)} to buy ${goal.name}.; goalStatusPill.textContent = 'Deadline Reached'; }
+else { dailyRate = Math.ceil(needed / diffDays); goalAlertText.textContent = Save ${formatINR(dailyRate)} a day to reach your goal in ${diffDays} ${diffDays === 1 ? 'day' : 'days'}.; goalStatusPill.textContent = ${diffDays} days left; }
+const impulseAmt = Number(document.getElementById('impulse-slider').value);
+document.getElementById('impulse-amount-label').textContent = formatINR(impulseAmt);
+const impulseImpactEl = document.getElementById('impulse-impact-text');
+if (dailyRate > 0) {
+const delayDays = Math.max(1, Math.ceil(impulseAmt / dailyRate));
+impulseImpactEl.innerHTML = Spending <strong class="c-cyan">${formatINR(impulseAmt)}</strong> on an impulse buy delays your <strong style="color:#fff">${goal.name}</strong> goal by <strong style="color:#FBBF24">${delayDays} ${delayDays === 1 ? 'day' : 'days'}</strong>.;
+} else {
+impulseImpactEl.innerHTML = Spending <strong class="c-cyan">${formatINR(impulseAmt)}</strong> reduces your net savings cushion to <strong style="color:#FBBF24">${formatINR(balance - impulseAmt)}</strong>.;
+}
+const catAlertText = document.getElementById('category-alert-text');
+const entries = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
+if (totalOut > 0 && entries.length > 0) {
+const [topCat, topAmt] = entries[0];
+catAlertText.textContent = ${topCat} are ${Math.round((topAmt / totalOut) * 100)}% of your spending.;
+} else { catAlertText.textContent = No expenses logged yet — 0% spent so far!; }
+const habitStrip = document.getElementById('habit-strip');
+habitStrip.innerHTML = '';
+let noSpendCount = 0;
+const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+for (let i = 6; i >= 0; i--) {
+const dStr = getLocalDateStr(-i);
+const dtObj = parseLocalDate(dStr);
+const spentToday = transactions.some(t => t.date === dStr && t.type === 'out');
+if (!spentToday) noSpendCount++;
+const cell = document.createElement('div');
+cell.className = habit-cell ${spentToday ? 'habit-spend' : 'habit-ok'};
+cell.innerHTML = <div>${dayNames[dtObj.getDay()]}</div><div style="margin-top:2px">${spentToday ? '•' : '✓'}</div>;
+habitStrip.appendChild(cell);
+}
+document.getElementById('streak-count').textContent = ${noSpendCount}/7 No-Spend Days;
+const savingsRatio = totalIn > 0 ? Math.max(0, Math.min(1, balance / totalIn)) : 0.5;
+const score = Math.min(100, Math.max(25, Math.round(savingsRatio * 65 + (noSpendCount / 7) * 35)));
+document.getElementById('health-score').textContent = score;
+document.getElementById('health-bar').style.width = score + '%';
+document.getElementById('health-badge').textContent = score >= 75 ? 'Excellent' : score >= 50 ? 'Good' : 'Needs Focus';
+const coachEl = document.getElementById('ai-coach-text');
+if (entries.length > 0 && dailyRate > 0) {
+const [topCat, topAmt] = entries[0];
+coachEl.textContent = Your top expense is ${topCat} (${formatINR(topAmt)}). Trimming it by 20% saves ${formatINR(Math.round(topAmt * 0.2))} immediately and keeps you on track to save ${formatINR(dailyRate)}/day for ${goal.name}.;
+} else if (needed <= 0) { coachEl.textContent = Amazing discipline! You've hit your ${goal.name} savings target. Consider setting a stretch goal to keep building your habit.; }
+else { coachEl.textContent = Try logging a no-spend day tomorrow to boost your Money IQ Score and stay ahead of your ${formatINR(dailyRate)}/day savings pace.; }
+renderChart(entries);
+const searchQ = document.getElementById('filter-search').value.trim().toLowerCase();
+const catFilter = document.getElementById('filter-category').value;
+const typeFilter = document.getElementById('filter-type').value;
+const fromFilter = document.getElementById('filter-from').value;
+const toFilter = document.getElementById('filter-to').value;
+const filtered = transactions.filter(tx => {
+if (catFilter !== 'ALL' && tx.category !== catFilter) return false;
+if (typeFilter !== 'ALL' && tx.type !== typeFilter) return false;
+if (fromFilter && tx.date < fromFilter) return false;
+if (toFilter && tx.date > toFilter) return false;
+if (searchQ && !${tx.category} ${tx.note || ''} ${tx.date}.toLowerCase().includes(searchQ)) return false;
+return true;
+}).sort((a, b) => b.date.localeCompare(a.date));
+document.getElementById('tx-count-badge').textContent = ${filtered.length} ${filtered.length === 1 ? 'record' : 'records'};
+const listEl = document.getElementById('tx-list');
+listEl.innerHTML = '';
+if (filtered.length === 0) { listEl.innerHTML = <div class="sub" style="text-align:center;padding:24px;border:1px dashed #334155;border-radius:12px">No matching transactions found. Add an entry or clear filters.</div>; return; }
+filtered.forEach(tx => {
+const isIn = tx.type === 'in';
+const row = document.createElement('div');
+row.className = 'tx-item';
+row.innerHTML = <div class="tx-left"><div class="tx-arrow" style="background:${isIn ? 'rgba(16,185,129,0.15);color:#34D399' : 'rgba(244,63,94,0.15);color:#FB7185'}">${isIn ? '↓' : '↑'}</div><div><div><strong style="font-size:14px">${tx.category}</strong> <span class="sub" style="margin-left:6px">${tx.date}</span></div><p class="sub">${tx.note ? tx.note : (isIn ? 'Money received' : 'Expense recorded')}</p></div></div><div class="tx-right"><strong class="${isIn ? 'c-green' : 'c-red'}" style="font-size:15px">${isIn ? '+' : '-'}${formatINR(tx.amount)}</strong><button class="btn-sm" onclick="startEdit('${tx.id}')">Edit</button><button class="btn-sm del" onclick="deleteTx('${tx.id}')">Delete</button></div>;
+listEl.appendChild(row);
+});
+}
+function renderChart(entries) {
+const canvas = document.getElementById('category-chart');
+const emptyMsg = document.getElementById('empty-chart-msg');
+if (typeof Chart === 'undefined' || entries.length === 0) {
+canvas.style.display = 'none';
+emptyMsg.style.display = 'block';
+if (entries.length > 0) emptyMsg.textContent = entries.map(e => ${e[0]}: ${formatINR(e[1])}).join(' • ');
+if (categoryChart) { categoryChart.destroy(); categoryChart = null; }
+return;
+}
+canvas.style.display = 'block'; emptyMsg.style.display = 'none';
+const labels = entries.map(e => e[0]);
+const values = entries.map(e => e[1]);
+const colors = ['#10B981', '#06B6D4', '#F59E0B', '#8B5CF6', '#EC4899', '#64748B'];
+if (categoryChart) categoryChart.destroy();
+categoryChart = new Chart(canvas, {
+type: 'doughnut',
+data: { labels, datasets: [{ data: values, backgroundColor: colors.slice(0, labels.length), borderColor: '#0F172A', borderWidth: 3 }] },
+options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'right', labels: { color: '#CBD5E1', font: { size: 11 }, boxWidth: 12 } } } }
+});
+}
+initApp();

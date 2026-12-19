@@ -1,21 +1,181 @@
-# MoneyWise — Pocket Money and Savings Tracker (IAIB 2026)
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyWise — Pocket Money & Savings Tracker (IAIB 2026)</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070B14;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.10), transparent 40%);
+      color: #F8FAFC;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+    .glass-glow {
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.12);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-A dark-mode, mobile-first personal finance tracker built for Indian students to log pocket money and expenses, visualize category spending, simulate impulse purchases, and calculate daily savings targets.
+  <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg shadow-emerald-500/20">
+          ₹
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-emerald-200 to-cyan-300 bg-clip-text text-transparent">
+              MoneyWise
+            </h1>
+            <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              IAIB 2026
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Smart Pocket Money &amp; Savings Tracker</p>
+        </div>
+      </div>
 
-## Live Demo
-- **Live App:** [PASTE YOUR GITHUB PAGES LIVE LINK HERE]
+      <div class="flex items-center gap-2">
+        <button onclick="loadSampleData()" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+          Load Sample Data
+        </button>
+        <button onclick="clearAllData()" class="text-xs font-semibold px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
 
-## Mandatory Features Implemented (F1–F6)
-- **F1 — Validated Transaction Entry:** Add Money In / Money Out with Date, Category, Amount (₹), and Note; blocks blank fields, zero/negative numbers, and invalid dates.
-- **F2 — Persistent Browser Storage:** Shows records newest-first and persists all data in `localStorage` across refreshes without login.
-- **F3 — Instant Edit & Delete:** Edit or delete any record with immediate recalculation of balances, charts, goal progress, and smart alerts.
-- **F4 — Multi-Filter & Search:** Filter by keyword search, category, transaction type, custom date range, or "This Week (Last 7 Days)".
-- **F5 — Savings Goal & Dashboard:** Displays Total Received, Total Spent, Current Balance, Spending by Category Donut Chart, and Savings Goal progress bar.
-- **F6 — Real-Time Smart Alerts:** Dynamically updates daily savings needed (*"Save ₹X a day to reach your goal in Y days"*) and top expense share (*"[Category] are X% of your spending"*).
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-## Extra Features
-- Interactive "What-If" Impulse Purchase Simulator slider
-- Live Money IQ Score (0–100), 7-Day No-Spend Habit Strip, AI Money Coach, and Quick-Add Presets
+    <!-- F6: Smart Alerts Banner -->
+    <section id="smart-alerts-section" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div id="goal-alert-card" class="glass glass-glow rounded-2xl p-4 flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0 text-lg">
+          🎯
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Daily Savings Target Alert</div>
+          <p id="goal-alert-text" class="text-sm sm:text-base font-bold text-white mt-0.5">Save ₹55 a day to reach your goal in 20 days.</p>
+          <p id="goal-alert-sub" class="text-xs text-slate-400 mt-1">Automatically recalculated from your balance &amp; target date.</p>
+        </div>
+      </div>
 
-## Tools & Libraries Used
-- HTML5, Tailwind CSS, Chart.js, Browser `localStorage` API, GitHub Pages, Google Gemini AI
+      <div id="category-alert-card" class="glass rounded-2xl p-4 flex items-start gap-3.5 border border-amber-500/30">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0 text-lg">
+          📊
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Top Spending Insight Alert</div>
+          <p id="category-alert-text" class="text-sm sm:text-base font-bold text-white mt-0.5">Food &amp; Snacks are 45% of your spending.</p>
+          <p id="category-alert-sub" class="text-xs text-slate-400 mt-1">Updates live as you log, edit, or delete transactions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F5: Key Totals + Financial Health Score -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Received</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">Money In</span>
+        </div>
+        <div id="total-received" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-2 tabular">₹0</div>
+        <p class="text-xs text-slate-400 mt-1">Pocket money &amp; rewards</p>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Spent</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 font-semibold">Money Out</span>
+        </div>
+        <div id="total-spent" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-2 tabular">₹0</div>
+        <p class="text-xs text-slate-400 mt-1">All recorded expenses</p>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Current Balance</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 font-semibold">Net Saved</span>
+        </div>
+        <div id="current-balance" class="text-2xl sm:text-3xl font-extrabold text-cyan-300 mt-2 tabular">₹0</div>
+        <p class="text-xs text-slate-400 mt-1">Available toward your goal</p>
+      </div>
+
+      <div class="glass rounded-2xl p-5 border border-indigo-500/30">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Money IQ Score</span>
+          <span id="health-badge" class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold">Strong</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-2">
+          <span id="health-score" class="text-2xl sm:text-3xl font-extrabold text-white tabular">82</span>
+          <span class="text-sm text-slate-400 font-semibold">/ 100</span>
+        </div>
+        <div class="w-full bg-slate-800 h-2 rounded-full mt-2 overflow-hidden">
+          <div id="health-bar" class="h-full bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 transition-all duration-500" style="width: 82%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F5 & Bonus: Savings Goal + Impulse Simulator + Category Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Savings Goal & Impulse Simulator (7 cols) -->
+      <div class="lg:col-span-7 glass rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">Savings Goal &amp; Impulse Simulator</h2>
+            <p class="text-xs text-slate-400">Set your target amount and deadline to track daily savings</p>
+          </div>
+          <span id="goal-status-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            In Progress
+          </span>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-end justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Target Goal</span>
+              <h3 id="display-goal-name" class="text-xl font-extrabold text-white">Headphones</h3>
+            </div>
+            <div class="text-right tabular">
+              <span id="display-goal-saved" class="text-xl font-extrabold text-emerald-400">₹0</span>
+              <span class="text-sm text-slate-400"> / <span id="display-goal-target">₹2,000</span></span>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-800 h-4 rounded-full overflow-hidden p-0.5 border border-slate-700/70">
+            <div id="goal-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs text-slate-400 mt-2.5 gap-2">
+            <span id="goal-percent-text" class="font-bold text-emerald-300">0% funded</span>
+            <span id="goal-deadline-text">Deadline: —</span>
+          </div>
+        </div>
+
+        <form id="goal-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Goal Name</label>
+            <input type="text" id="goal-name-input" placeholder="e.g., Headphones" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-400" required />
+          </div>
+          <div>

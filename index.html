@@ -1,0 +1,1209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyWise | Gold Edition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+--gold:#e8bd65;
+--gold2:#ffd989;
+--gold3:#a77a2d;
+--bg:#090909;
+--panel:#151515;
+--panel2:#1c1a16;
+--line:#42331b;
+--text:#fff8e9;
+--muted:#a99c83;
+--green:#62d6a1;
+--red:#ff7777;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:
+radial-gradient(ellipse at 15% 0%,#39291055,transparent 35%),
+radial-gradient(ellipse at 90% 30%,#4b321522,transparent 35%),
+var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+min-height:100vh;
+}
+
+header{
+background:#0b0b0bed;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:10;
+backdrop-filter:blur(15px);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:18px;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:13px;
+}
+
+.logo{
+height:48px;
+width:48px;
+border-radius:15px;
+background:linear-gradient(135deg,#fff0b7,#d5a33e,#8a5b18);
+display:grid;
+place-items:center;
+color:#171007;
+font-size:29px;
+font-weight:900;
+box-shadow:0 0 25px #d8a94045;
+}
+
+.brand h1{
+font-family:'Playfair Display',serif;
+font-size:27px;
+background:linear-gradient(90deg,#fff0bd,#d9a743);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.sub{
+font-size:11px;
+color:var(--muted);
+letter-spacing:1.5px;
+}
+
+.actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+button{
+background:linear-gradient(135deg,#f7d98c,#c18a2d);
+border:1px solid #e5bc68;
+color:#171007;
+padding:11px 16px;
+border-radius:9px;
+font-weight:800;
+font-size:12px;
+cursor:pointer;
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 5px 20px #d5a33e35;
+}
+
+.secondary{
+background:#211c13;
+color:var(--gold);
+border:1px solid #59431f;
+}
+
+.danger{
+background:#351c18;
+color:#ffaaaa;
+border:1px solid #683a2e;
+}
+
+main{
+max-width:1200px;
+margin:auto;
+padding:20px 18px 50px;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+border:1px solid #806027;
+border-radius:20px;
+padding:35px;
+background:
+linear-gradient(110deg,#21190d,#15120d 60%,#2c2110);
+margin-bottom:20px;
+box-shadow:0 10px 35px #0008;
+}
+
+.hero:after{
+content:"₹";
+position:absolute;
+right:35px;
+top:-40px;
+font-size:180px;
+font-weight:900;
+color:#d5a33e12;
+pointer-events:none;
+}
+
+.hero h2{
+font-family:'Playfair Display',serif;
+font-size:36px;
+color:var(--gold2);
+margin-bottom:8px;
+}
+
+.hero p{
+color:#c4b69b;
+font-size:14px;
+max-width:520px;
+}
+
+.hero-tag{
+display:inline-block;
+margin-bottom:12px;
+color:var(--gold);
+font-size:11px;
+letter-spacing:3px;
+font-weight:800;
+}
+
+.grid{
+display:grid;
+gap:16px;
+}
+
+.stats{
+grid-template-columns:repeat(4,1fr);
+margin:18px 0;
+}
+
+.two{
+grid-template-columns:repeat(2,minmax(0,1fr));
+margin:18px 0;
+}
+
+.card{
+background:linear-gradient(145deg,#1a1916,#101010);
+border:1px solid var(--line);
+border-radius:17px;
+padding:20px;
+box-shadow:0 8px 25px #0004;
+transition:.25s;
+}
+
+.card:hover{
+border-color:#87662d;
+transform:translateY(-2px);
+}
+
+.card h3{
+font-family:'Playfair Display',serif;
+font-size:19px;
+color:var(--gold2);
+margin-bottom:15px;
+}
+
+.stat-label{
+font-size:11px;
+letter-spacing:1.5px;
+text-transform:uppercase;
+color:var(--muted);
+}
+
+.stat-value{
+font-size:27px;
+font-weight:800;
+margin-top:8px;
+}
+
+.gold{color:var(--gold2)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.muted{color:var(--muted);font-size:12px}
+
+.stat-card{
+position:relative;
+overflow:hidden;
+}
+
+.stat-card:after{
+content:"";
+position:absolute;
+width:75px;
+height:75px;
+right:-25px;
+bottom:-30px;
+border:1px solid #d5a33e30;
+border-radius:50%;
+}
+
+label{
+display:block;
+color:#c8b998;
+font-size:12px;
+margin:10px 0 5px;
+}
+
+input,select{
+width:100%;
+padding:11px;
+border-radius:9px;
+border:1px solid #49391f;
+background:#0c0c0b;
+color:#fff1ce;
+font-family:inherit;
+font-size:13px;
+}
+
+input:focus,select:focus{
+outline:1px solid var(--gold);
+border-color:var(--gold);
+}
+
+input[type=range]{
+accent-color:var(--gold);
+padding:0;
+}
+
+.formgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.full{grid-column:1/-1}
+
+.progress{
+height:12px;
+background:#332a1c;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.progress span{
+display:block;
+height:100%;
+width:0;
+background:linear-gradient(90deg,#a97928,#f6d67e,#fff0b7);
+box-shadow:0 0 12px #d8aa50;
+transition:width .5s;
+}
+
+.notice{
+padding:13px;
+border:1px solid #6d5427;
+background:#211a0e;
+border-radius:11px;
+font-size:13px;
+color:#ead8ae;
+}
+
+.row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.pill{
+display:inline-block;
+padding:5px 10px;
+border:1px solid #6a5026;
+border-radius:20px;
+font-size:11px;
+color:var(--gold);
+}
+
+.barrow{
+display:grid;
+grid-template-columns:100px 1fr 75px;
+gap:8px;
+align-items:center;
+margin:13px 0;
+font-size:12px;
+}
+
+.bar{
+height:9px;
+background:#332a1c;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar span{
+display:block;
+height:100%;
+background:linear-gradient(90deg,#b47b24,#ffe19a);
+border-radius:20px;
+}
+
+.tx{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:13px 0;
+border-bottom:1px solid #342919;
+flex-wrap:wrap;
+}
+
+.txname{font-weight:700}
+.txmeta{font-size:11px;color:var(--muted)}
+
+.txright{
+display:flex;
+align-items:center;
+gap:7px;
+flex-wrap:wrap;
+}
+
+.mini{
+padding:7px 9px;
+font-size:10px;
+}
+
+.quiz-option{
+width:100%;
+text-align:left;
+margin:7px 0;
+background:#201b13;
+color:var(--text);
+border:1px solid #4a391d;
+}
+
+.correct{border-color:var(--green)!important}
+.wrong{border-color:var(--red)!important}
+
+.hidden{display:none!important}
+
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+font-size:11px;
+letter-spacing:1px;
+border-top:1px solid var(--line);
+}
+
+@media(max-width:850px){
+.stats{grid-template-columns:1fr 1fr}
+.two{grid-template-columns:1fr}
+}
+
+@media(max-width:500px){
+.hero{padding:23px}
+.hero h2{font-size:27px}
+.stats{grid-template-columns:1fr 1fr}
+.stat-value{font-size:20px}
+.formgrid{grid-template-columns:1fr}
+.barrow{grid-template-columns:85px 1fr 65px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<div class="brand">
+<div class="logo">₹</div>
+<div>
+<h1>MoneyWise</h1>
+<div class="sub">SMART MONEY MANAGEMENT • IAIB 2026</div>
+</div>
+</div>
+
+<div class="actions">
+<button class="secondary" id="sampleBtn">Demo Data</button>
+<button class="secondary" id="exportBtn">Export CSV</button>
+<button class="danger" id="resetBtn">Reset</button>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-tag">✦ YOUR PERSONAL FINANCIAL COMPANION</div>
+<h2>Make Every Rupee Count.</h2>
+<p>Track your pocket money, build your savings and become smarter with every financial decision.</p>
+</section>
+
+<div id="alert" class="notice">
+Welcome to MoneyWise! Start your financial journey today.
+</div>
+
+<section class="grid stats">
+
+<div class="card stat-card">
+<div class="stat-label">Total Received</div>
+<div id="income" class="stat-value green">₹0</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-label">Total Spent</div>
+<div id="spent" class="stat-value red">₹0</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-label">Available Balance</div>
+<div id="balance" class="stat-value gold">₹0</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-label">Savings Rate</div>
+<div id="rate" class="stat-value gold">0%</div>
+</div>
+
+</section>
+
+<div class="grid two">
+
+<section class="card">
+<div class="row">
+<h3>✦ My Savings Goal</h3>
+<span class="pill" id="goalPercent">0%</span>
+</div>
+
+<h2 class="gold" id="goalName">New Bicycle</h2>
+
+<div class="muted">
+Saved <span id="goalSaved">₹0</span> of
+<span id="goalTarget">₹3,000</span>
+</div>
+
+<div class="progress">
+<span id="goalBar"></span>
+</div>
+
+<form id="goalForm">
+
+<label>Goal Name</label>
+<input id="goalInput" value="New Bicycle" required>
+
+<label>Target Amount (₹)</label>
+<input id="targetInput" type="number" min="1" value="3000" required>
+
+<label>Target Date</label>
+<input id="goalDate" type="date">
+
+<button style="margin-top:14px" type="submit">Update Savings Goal</button>
+
+</form>
+</section>
+
+<section class="card">
+<h3>✦ Spending Analysis</h3>
+
+<div id="categoryChart" class="muted">
+Your spending chart will appear here.
+</div>
+
+<div class="notice" style="margin-top:20px">
+<strong class="gold">✧ MONEYWISE SMART COACH</strong>
+<p id="coach" style="margin-top:8px">
+Start recording transactions to receive financial tips.
+</p>
+</div>
+</section>
+
+</div>
+
+<div class="grid two">
+
+<section class="card">
+
+<h3>✦ Add Transaction</h3>
+
+<form id="transactionForm">
+
+<label>Transaction Type</label>
+<select id="type">
+<option value="expense">Money Spent</option>
+<option value="income">Money Received</option>
+</select>
+
+<label>Date</label>
+<input type="date" id="date" required>
+
+<label>Category</label>
+<select id="category">
+<option>Food & Snacks</option>
+<option>Travel</option>
+<option>Books & Study</option>
+<option>Entertainment</option>
+<option>Pocket Money</option>
+<option>Gift</option>
+<option>Other</option>
+</select>
+
+<label>Amount (₹)</label>
+<input type="number" id="amount" min="1" required>
+
+<label>Description</label>
+<input id="note" placeholder="What was the transaction?">
+
+<div class="row" style="margin-top:15px">
+<button type="submit" id="submitTx">+ Add Transaction</button>
+<button type="button" class="secondary hidden" id="cancelEdit">Cancel</button>
+</div>
+
+</form>
+
+</section>
+
+<section class="card">
+
+<div class="row">
+<h3>✦ Transaction History</h3>
+<span class="pill" id="txCount">0 entries</span>
+</div>
+
+<input id="search" placeholder="Search transactions...">
+
+<label>Filter by Month</label>
+<input type="month" id="monthFilter">
+
+<label>Transaction Type</label>
+<select id="kindFilter">
+<option value="all">All Transactions</option>
+<option value="income">Money Received</option>
+<option value="expense">Money Spent</option>
+</select>
+
+<div id="transactions" style="margin-top:12px">
+No transactions yet.
+</div>
+
+</section>
+</div>
+
+<div class="grid two">
+
+<section class="card">
+<h3>✦ Impulse Purchase Simulator</h3>
+<p class="muted">Discover how an unplanned purchase can affect your savings.</p>
+
+<label>Possible Purchase: <span id="simLabel">₹300</span></label>
+
+<input type="range" id="simAmount" min="50" max="2000" step="50" value="300">
+
+<div class="notice" id="simResult" style="margin-top:15px"></div>
+</section>
+
+<section class="card">
+<h3>✦ Monthly Financial Report</h3>
+
+<label>Select Month</label>
+<input type="month" id="reportMonth">
+
+<div class="row" style="margin-top:20px">
+<div>
+<div class="muted">Received</div>
+<strong class="green" id="monthIncome">₹0</strong>
+</div>
+<div>
+<div class="muted">Spent</div>
+<strong class="red" id="monthSpent">₹0</strong>
+</div>
+<div>
+<div class="muted">Net</div>
+<strong class="gold" id="monthNet">₹0</strong>
+</div>
+</div>
+
+<p id="monthInsight" class="muted" style="margin-top:20px"></p>
+</section>
+
+</div>
+
+<div class="grid two">
+
+<section class="card">
+<h3>✦ Financial Intelligence Quiz</h3>
+
+<div class="row">
+<span class="pill" id="quizProgress">Question 1</span>
+<span class="pill" id="quizScore">Score: 0</span>
+</div>
+
+<h3 id="question" style="margin-top:20px"></h3>
+
+<div id="answers"></div>
+
+<p id="quizFeedback" class="muted" style="margin-top:10px"></p>
+
+<button id="nextQuestion" class="secondary hidden">Next Question</button>
+
+</section>
+
+<section class="card">
+<h3>✦ Golden Money Tips</h3>
+
+<p id="tipText">
+A smart saver plans before spending.
+</p>
+
+<button id="nextTip" style="margin-top:20px">
+Discover Another Tip
+</button>
+
+<div class="notice" style="margin-top:25px">
+<strong class="gold">FINANCIAL WISDOM</strong>
+<p style="margin-top:8px">
+Saving is not about how much money you have. It is about how wisely you manage it.
+</p>
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+✦ MONEYWISE GOLD EDITION • IAIB 2026 ✦
+<br><br>
+SMART SAVING. SMARTER FUTURE.
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const KEY="moneywise_gold_iaib";
+const today=new Date().toISOString().slice(0,10);
+
+let state={
+transactions:[],
+goal:{name:"New Bicycle",target:3000,date:""}
+};
+
+let editingId=null;
+
+function money(n){
+return "₹"+Math.round(n).toLocaleString("en-IN");
+}
+
+function safe(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(state));
+}
+
+function totals(items=state.transactions){
+let income=0,spent=0;
+
+items.forEach(t=>{
+if(t.type==="income")income+=t.amount;
+else spent+=t.amount;
+});
+
+return {income,spent,balance:income-spent};
+}
+
+function render(){
+
+const v=totals();
+const savings=Math.max(0,v.balance);
+
+$("income").textContent=money(v.income);
+$("spent").textContent=money(v.spent);
+$("balance").textContent=money(v.balance);
+
+$("rate").textContent=
+(v.income?Math.round(savings/v.income*100):0)+"%";
+
+const pct=Math.min(100,Math.round(savings/state.goal.target*100));
+
+$("goalName").textContent=state.goal.name;
+$("goalSaved").textContent=money(savings);
+$("goalTarget").textContent=money(state.goal.target);
+$("goalPercent").textContent=pct+"% Complete";
+$("goalBar").style.width=pct+"%";
+
+$("alert").textContent=
+savings>=state.goal.target
+?"✦ Congratulations! You have reached your savings goal!"
+:"Your next milestone: "+money(Math.max(0,state.goal.target-savings))+" more to reach your savings goal.";
+
+renderChart();
+renderCoach();
+renderTransactions();
+renderMonthly();
+renderSimulator();
+}
+
+function renderChart(){
+
+const categories={};
+let total=0;
+
+state.transactions.forEach(t=>{
+if(t.type==="expense"){
+categories[t.category]=(categories[t.category]||0)+t.amount;
+total+=t.amount;
+}
+});
+
+const entries=Object.entries(categories).sort((a,b)=>b[1]-a[1]);
+
+$("categoryChart").innerHTML=entries.length?
+entries.map(([name,val])=>`
+<div class="barrow">
+<span>${safe(name)}</span>
+<div class="bar">
+<span style="width:${total?val/total*100:0}%"></span>
+</div>
+<strong>${money(val)}</strong>
+</div>
+`).join("")
+:"No spending data yet.";
+}
+
+function renderCoach(){
+
+const expenses=state.transactions.filter(t=>t.type==="expense");
+const v=totals();
+
+if(!expenses.length){
+$("coach").textContent="Start adding expenses to receive personalised budgeting suggestions.";
+return;
+}
+
+const categories={};
+
+expenses.forEach(t=>{
+categories[t.category]=(categories[t.category]||0)+t.amount;
+});
+
+const top=Object.entries(categories).sort((a,b)=>b[1]-a[1])[0];
+
+$("coach").textContent=
+"Your largest expense category is "+top[0]+
+" with "+money(top[1])+" spent. Review this category and consider planning these expenses in advance."+
+(v.balance<0?" Your recorded spending is currently higher than your recorded income.":" Keep building your savings habit!");
+}
+
+function renderTransactions(){
+
+const q=$("search").value.toLowerCase();
+const month=$("monthFilter").value;
+const kind=$("kindFilter").value;
+
+const items=state.transactions.filter(t=>
+(!q||(t.note+" "+t.category).toLowerCase().includes(q))&&
+(!month||t.date.startsWith(month))&&
+(kind==="all"||t.type===kind)
+).sort((a,b)=>b.date.localeCompare(a.date));
+
+$("txCount").textContent=items.length+" entries";
+
+$("transactions").innerHTML=items.length?
+items.map(t=>`
+<div class="tx">
+<div>
+<div class="txname">${safe(t.note||t.category)}</div>
+<div class="txmeta">${safe(t.category)} • ${safe(t.date)}</div>
+</div>
+<div class="txright">
+<strong class="${t.type==="income"?"green":"red"}">
+${t.type==="income"?"+":"−"}${money(t.amount)}
+</strong>
+<button class="secondary mini" data-edit="${t.id}">Edit</button>
+<button class="danger mini" data-delete="${t.id}">Delete</button>
+</div>
+</div>
+`).join("")
+:"<p class='muted'>No matching transactions.</p>";
+}
+
+function renderMonthly(){
+
+const m=$("reportMonth").value;
+
+const items=state.transactions.filter(t=>!m||t.date.startsWith(m));
+const v=totals(items);
+
+$("monthIncome").textContent=money(v.income);
+$("monthSpent").textContent=money(v.spent);
+$("monthNet").textContent=money(v.balance);
+
+$("monthInsight").textContent=
+items.length
+?"You have recorded "+items.length+" transactions for this month."
+:"No transactions for this month.";
+}
+
+function renderSimulator(){
+
+const amount=Number($("simAmount").value);
+const balance=totals().balance;
+
+$("simLabel").textContent=money(amount);
+
+$("simResult").textContent=
+"A possible purchase of "+money(amount)+
+" would leave you with "+money(balance-amount)+
+" as your recorded balance. This is only a simulation.";
+}
+
+// ADD TRANSACTION
+
+$("transactionForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+const amount=Number($("amount").value);
+const date=$("date").value;
+
+if(!date||!Number.isFinite(amount)||amount<=0){
+alert("Please enter a valid date and amount.");
+return;
+}
+
+const item={
+id:editingId??Date.now(),
+type:$("type").value,
+date,
+category:$("category").value,
+amount,
+note:$("note").value.trim()
+};
+
+if(editingId!==null){
+state.transactions=state.transactions.map(t=>
+t.id===editingId?item:t
+);
+editingId=null;
+$("submitTx").textContent="+ Add Transaction";
+$("cancelEdit").classList.add("hidden");
+}else{
+state.transactions.push(item);
+}
+
+save();
+$("transactionForm").reset();
+$("date").value=today;
+render();
+});
+
+// EDIT AND DELETE
+
+$("transactions").addEventListener("click",e=>{
+
+const edit=e.target.dataset.edit;
+const del=e.target.dataset.delete;
+
+if(edit){
+
+const t=state.transactions.find(x=>String(x.id)===edit);
+if(!t)return;
+
+editingId=t.id;
+
+$("type").value=t.type;
+$("date").value=t.date;
+$("category").value=t.category;
+$("amount").value=t.amount;
+$("note").value=t.note;
+
+$("submitTx").textContent="Save Changes";
+$("cancelEdit").classList.remove("hidden");
+}
+
+if(del){
+
+if(confirm("Delete this transaction?")){
+
+state.transactions=state.transactions.filter(t=>String(t.id)!==del);
+
+save();
+render();
+
+}
+}
+
+});
+
+$("cancelEdit").addEventListener("click",()=>{
+editingId=null;
+$("transactionForm").reset();
+$("date").value=today;
+$("submitTx").textContent="+ Add Transaction";
+$("cancelEdit").classList.add("hidden");
+});
+
+// SAVINGS GOAL
+
+$("goalForm").addEventListener("submit",e=>{
+
+e.preventDefault();
+
+const name=$("goalInput").value.trim();
+const target=Number($("targetInput").value);
+
+if(!name||!Number.isFinite(target)||target<=0){
+alert("Enter a valid savings goal.");
+return;
+}
+
+state.goal={
+name,
+target,
+date:$("goalDate").value
+};
+
+save();
+render();
+
+});
+
+// FILTERS
+
+["search","monthFilter","kindFilter","reportMonth"].forEach(id=>{
+$(id).addEventListener(id==="search"?"input":"change",render);
+});
+
+$("simAmount").addEventListener("input",renderSimulator);
+
+// DEMO DATA
+
+$("sampleBtn").addEventListener("click",()=>{
+
+if(state.transactions.length&&!confirm("Replace current transactions with demo data?"))return;
+
+const day=n=>{
+const d=new Date();
+d.setDate(d.getDate()-n);
+return d.toISOString().slice(0,10);
+};
+
+state.transactions=[
+{id:1,type:"income",date:day(6),category:"Pocket Money",amount:1500,note:"Weekly pocket money"},
+{id:2,type:"expense",date:day(5),category:"Food & Snacks",amount:120,note:"Snacks"},
+{id:3,type:"expense",date:day(3),category:"Books & Study",amount:250,note:"Notebook"},
+{id:4,type:"expense",date:day(1),category:"Travel",amount:80,note:"Bus fare"}
+];
+
+state.goal={name:"New Bicycle",target:3000,date:""};
+
+$("goalInput").value=state.goal.name;
+$("targetInput").value=state.goal.target;
+
+save();
+render();
+
+});
+
+// RESET
+
+$("resetBtn").addEventListener("click",()=>{
+
+if(!confirm("Clear all saved data?"))return;
+
+state={
+transactions:[],
+goal:{name:"New Bicycle",target:3000,date:""}
+};
+
+save();
+
+$("goalInput").value=state.goal.name;
+$("targetInput").value=state.goal.target;
+
+render();
+
+});
+
+// CSV EXPORT
+
+$("exportBtn").addEventListener("click",()=>{
+
+const rows=[
+["Date","Type","Category","Amount","Description"],
+...state.transactions.map(t=>[
+t.date,t.type,t.category,t.amount,t.note
+])
+];
+
+const csv=rows.map(row=>
+row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
+).join("\n");
+
+const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+a.href=url;
+a.download="moneywise-report.csv";
+a.click();
+
+URL.revokeObjectURL(url);
+
+});
+
+// GOLDEN TIPS
+
+const tips=[
+"Wait 24 hours before making an unnecessary purchase.",
+"Set a savings goal and track your progress.",
+"Small savings can grow into meaningful amounts.",
+"Compare prices before buying.",
+"Understand the difference between needs and wants.",
+"Create a budget before spending your pocket money."
+];
+
+let tipIndex=0;
+
+$("nextTip").addEventListener("click",()=>{
+tipIndex=(tipIndex+1)%tips.length;
+$("tipText").textContent=tips[tipIndex];
+});
+
+// FINANCIAL QUIZ
+
+const quiz=[
+{
+q:"What is a budget?",
+a:["A plan for using money","A bank card","Borrowed money"],
+correct:0,
+why:"A budget helps you plan income, spending and savings."
+},
+{
+q:"What is an emergency fund?",
+a:["Money for unexpected needs","Shopping money","A shopping list"],
+correct:0,
+why:"An emergency fund is kept aside for unexpected expenses."
+},
+{
+q:"Which is a good savings habit?",
+a:["Spend everything","Save regularly","Ignore spending"],
+correct:1,
+why:"Regular saving helps build financial discipline."
+},
+{
+q:"What is the difference between a need and a want?",
+a:["They are exactly the same","A need is essential; a want is optional","A want is always cheaper"],
+correct:1,
+why:"Understanding needs and wants helps you make better spending choices."
+}
+];
+
+let qi=0,score=0,answered=false;
+
+function showQuestion(){
+
+const q=quiz[qi];
+
+$("question").textContent=q.q;
+$("quizProgress").textContent="Question "+(qi+1)+" of "+quiz.length;
+$("quizScore").textContent="Score: "+score;
+
+$("quizFeedback").textContent="";
+$("nextQuestion").classList.add("hidden");
+
+answered=false;
+
+$("answers").innerHTML=q.a.map((a,i)=>`
+<button class="quiz-option" data-answer="${i}">
+${safe(a)}
+</button>
+`).join("");
+
+}
+
+$("answers").addEventListener("click",e=>{
+
+if(answered||e.target.dataset.answer===undefined)return;
+
+answered=true;
+
+const choice=Number(e.target.dataset.answer);
+const q=quiz[qi];
+
+if(choice===q.correct)score++;
+
+[...$("answers").children].forEach((b,i)=>{
+b.disabled=true;
+if(i===q.correct)b.classList.add("correct");
+else if(i===choice)b.classList.add("wrong");
+});
+
+$("quizScore").textContent="Score: "+score;
+
+$("quizFeedback").textContent=
+(choice===q.correct?"Correct! ":"Not quite. ")+q.why;
+
+$("nextQuestion").classList.remove("hidden");
+
+$("nextQuestion").textContent=
+qi===quiz.length-1?"Restart Quiz":"Next Question";
+
+});
+
+$("nextQuestion").addEventListener("click",()=>{
+
+if(qi===quiz.length-1){
+qi=0;
+score=0;
+}else{
+qi++;
+}
+
+showQuestion();
+
+});
+
+// START WEBSITE
+
+function init(){
+
+try{
+
+const saved=JSON.parse(localStorage.getItem(KEY));
+
+if(saved&&Array.isArray(saved.transactions)&&saved.goal){
+state=saved;
+}
+
+}catch(e){
+console.log("Starting with new data.");
+}
+
+$("date").value=today;
+
+$("goalInput").value=state.goal.name;
+$("targetInput").value=state.goal.target;
+$("goalDate").value=state.goal.date||"";
+
+$("monthFilter").value=today.slice(0,7);
+$("reportMonth").value=today.slice(0,7);
+
+showQuestion();
+render();
+
+}
+
+init();
+
+</script>
+
+</body>
+</html>
